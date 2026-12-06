@@ -27,6 +27,7 @@ Notes:
 - Cloud Functionsの本番デプロイはCIが行う: `firebase/functions/**` などを変えたPRがmasterに入ると `.github/workflows/functions-deploy.yml` が動き、`production-functions` エンバイロメントの承認の後にデプロイし、本番がADR-001(Node.js 22・1st gen)に沿っていることを確かめる。手でのデプロイはCIが使えないときだけにする。手順と前提の設定は `docs/functions_deploy.md`
 - ADRのコンプライアンスのうちファイルで確かめられるものは `docs/adr/checks/NNN-*.test.mjs` にあり、全PRで `adr-compliance.yml` が走らせる。ローカルでは `node --test "docs/adr/checks/*.test.mjs"`
 - DependabotのPRは `.github/workflows/dependabot-triage.yml` が片付ける(Claudeが判定し、CIが全部成功したものだけをマージする。github-actionsのPRは対象外で手でマージする)。今は入れない更新と、その理由・解除の条件は `docs/dependency_holds.md` に書く(`.github/dependabot.yml` の `ignore` は使わない)。見送りを足すのは人だけ。毎週月曜の朝に `.github/workflows/dependabot-weekly-summary.yml` が、前の週にマージされた更新・マージされなかった更新・自動マージのワークフローの失敗をIssue(ラベル `dependabot-weekly-summary`、リポジトリの所有者にアサイン)にまとめる(報告することが無い週は作らない)。ワークフローの決まった処理の検査は `node --test ".github/scripts/*.test.mjs"`
+- 判断が要る定期の調べもの・点検(上流の修正の見張り、miseのツールの更新、ADRの前提の見張り、ライブドキュメントの点検、リリースノート)は、GitHub Actionsではなくclaude.aiのクラウドのスケジュールタスクで動かしている。一覧とActionsとの使い分けは `docs/scheduled_tasks.md`
 - Backend tests run online against the dev project: `npm --prefix firebase/functions test`
 - Emulator ports are defined in `firebase/firebase.json` (Firestore: 8081, Auth: 9099) and must stay in sync with `lib/main.dart`
 
