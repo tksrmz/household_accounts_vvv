@@ -67,7 +67,8 @@ household_accounts_claude/
     ├── firestore_schema.md
     ├── firestore_constraints.md
     ├── functions_deploy.md # Cloud FunctionsのCIデプロイと前提の設定
-    └── dependency_holds.md # 見送っている依存の更新と、その理由・解除の条件(dependabot-triage.ymlが読む)
+    ├── dependency_holds.md # 見送っている依存の更新と、その理由・解除の条件(dependabot-triage.ymlが読む)
+    └── scheduled_tasks.md  # クラウドのスケジュールタスクの一覧と、GitHub Actionsとの使い分け
 ```
 
 ---
@@ -404,3 +405,4 @@ Amount(this.value) : assert(value > 0);
 - 2026-11-21: ADR(`docs/adr/`)の運用を追加した
 - 2026-11-23: ADRのコンプライアンス検査(`docs/adr/checks/`)の運用を追加した
 - 2026-11-25: 見送っている依存の更新の一覧(`docs/dependency_holds.md`)を追加した
+- 2026-12-06: クラウドのスケジュールタスクの一覧(`docs/scheduled_tasks.md`)を追加した
