@@ -42,6 +42,18 @@ describe('日付', () => {
     assert.equal(calendarDateIn(new Date(end.getTime() - 1000), 'America/Santiago'), '2026-04-04');
   });
 
+  test('夏時間が終わって0時が2回来る日は、1回目の0時になること', () => {
+    // アンマンは 2021-10-29 の1時（+3時間）に0時（+2時間）へ戻る
+    const start = startOfDayIn('2021-10-29', 'Asia/Amman');
+    assert.equal(start.toISOString(), '2021-10-28T21:00:00.000Z');
+    assert.equal(calendarDateIn(new Date(start.getTime() - 1000), 'Asia/Amman'), '2021-10-28');
+  });
+
+  test('UTC から大きくずれたタイムゾーンでも、その日の0時になること', () => {
+    assert.equal(startOfDayIn('2026-07-01', 'Pacific/Kiritimati').toISOString(), '2026-06-30T10:00:00.000Z');
+    assert.equal(startOfDayIn('2026-07-01', 'Etc/GMT+12').toISOString(), '2026-07-01T12:00:00.000Z');
+  });
+
   test('時刻をタイムゾーンでの日付にすると、保存した日付に戻ること', () => {
     const instant = startOfDayIn('2026-12-31', 'Asia/Tokyo');
     assert.equal(calendarDateIn(instant, 'Asia/Tokyo'), '2026-12-31');

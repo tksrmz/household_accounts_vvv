@@ -44,36 +44,23 @@ export function calendarDateIn(instant: Date, timeZone: string): CalendarDate {
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
 
-/** [instant] での、[timeZone] の UTC からのずれ（ミリ秒。東京なら +9時間）。 */
-function offsetAt(instant: Date, timeZone: string): number {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    hourCycle: 'h23',
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: 'numeric',
-    second: 'numeric',
-  }).formatToParts(instant);
-  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
-  const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
-  return asUtc - Math.floor(instant.getTime() / 1000) * 1000;
-}
-
 /**
- * [date] の、[timeZone] での0時の時刻。アプリが記録の日付として保存する時刻と同じ。
+ * [date] の、[timeZone] での一日の始まり（その日になる最初の時刻）。アプリが記録の日付として保存する0時と同じ。
  *
- * 夏時間の切り替えでずれが変わる日に備えて、0時のずれと、求めた時刻のずれの2通りで合わせ、その日に入る早いほうをとる。
- * 0時ちょうどに夏時間が始まる地域（0時が無く1時から始まる日）では、切り替わった時刻がその日の最初の時刻になる。
+ * UTC からのずれを推定して合わせると、夏時間の切り替えが0時にある日（0時が無い日・0時が2回ある日）を取り違える。
+ * 現地の日付は時刻とともに減らないので、その日になる最初の秒を二分探索で求める。
+ * 探す範囲は、UTC の同じ日付の0時から前後に、世界のタイムゾーンのずれ（-12時間〜+14時間）より広くとる。
  */
 export function startOfDayIn(date: CalendarDate, timeZone: string): Date {
   const { year, month, day } = partsOf(date);
   const utcMidnight = Date.UTC(year, month - 1, day);
-  const first = utcMidnight - offsetAt(new Date(utcMidnight), timeZone);
-  const second = utcMidnight - offsetAt(new Date(first), timeZone);
-  const candidates = [first, second]
-    .filter((t) => calendarDateIn(new Date(t), timeZone) === date)
-    .sort((a, b) => a - b);
-  return new Date(candidates[0] ?? first);
+  // lo は必ず前日、hi は必ずその日以降
+  let lo = utcMidnight - 15 * 3_600_000;
+  let hi = utcMidnight + 13 * 3_600_000;
+  while (hi - lo > 1000) {
+    const mid = lo + Math.floor((hi - lo) / 2000) * 1000;
+    if (calendarDateIn(new Date(mid), timeZone) < date) lo = mid;
+    else hi = mid;
+  }
+  return new Date(hi);
 }
