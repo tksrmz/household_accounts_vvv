@@ -223,6 +223,7 @@ household_accounts_claude/
 |---|---|
 | provider | DI(Repositoryと共有状態の登録)。ViewModelは登録しない |
 | go_router | ルーティング(認証redirect、`StatefulShellRoute` のタブ) |
+| material_ui | Materialのウィジェット(Flutter 3.47でSDKから分離され、`package:flutter/material.dart` は非推奨になった) |
 | firebase_core / cloud_firestore / firebase_auth | Firebase |
 | firebase_ui_auth | サインイン画面。importは `lib/ui/auth/` だけ |
 | freezed_annotation | ドメインモデルの生成(freezedと組で使う) |
@@ -404,3 +405,4 @@ Amount(this.value) : assert(value > 0);
 - 2026-11-21: ADR(`docs/adr/`)の運用を追加した
 - 2026-11-23: ADRのコンプライアンス検査(`docs/adr/checks/`)の運用を追加した
 - 2026-11-25: 見送っている依存の更新の一覧(`docs/dependency_holds.md`)を追加した
+- 2026-12-12: Flutter 3.50.3への更新で、Materialのimportを `package:material_ui/material_ui.dart` に移し、使用ライブラリにmaterial_uiを足した

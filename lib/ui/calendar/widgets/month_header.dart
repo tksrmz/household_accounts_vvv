@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 表示中の年月と、前後の月へ移動する矢印を並べたヘッダ。
 class MonthHeader extends StatelessWidget {

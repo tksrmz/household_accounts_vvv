@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 表示中の期間のラベルと、前後の期間へ移動する矢印を並べたヘッダ。
 class PeriodHeader extends StatelessWidget {

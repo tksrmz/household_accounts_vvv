@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// カテゴリ1件を表す行。表示する文言、編集アイコン、削除アイコンを並べる。
 class CategoryRow extends StatelessWidget {
