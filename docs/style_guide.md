@@ -58,6 +58,7 @@ household_accounts_claude/
 ├── packages/
 │   └── household_lints/    # Repository規約を検証するanalyzer plugin
 ├── firebase/               # Firebaseバックエンド(Rules・Cloud Functions・Hosting)
+├── mcp_server/             # AIエージェントから家計簿を読み書きするMCPサーバー(TypeScript・Cloud Run)
 └── docs/
     ├── features/           # スナップショットドキュメント
     ├── adr/                # ADR(template.mdが雛形)

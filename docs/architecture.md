@@ -393,6 +393,7 @@ void _onPropertiesError(Object error, StackTrace stackTrace) {
 ## 9. Firebase
 
 - バックエンドは同じリポジトリの `firebase/` にある(Firestore Rules、Cloud Functions、Hosting)。Cloud Functionsはユーザー作成時の初期化(`onCreateUser`)を行う
+- AIエージェント(Claude)から家計簿を読み書きするMCPサーバーが `mcp_server/` にある(TypeScript、Cloud Run)。利用者としてログインし、アプリと同じ形(書き込みJSON・`WriteBatch`/`runTransaction`・値型の検証)でFirestoreを読み書きするので、Firestore Rulesもアプリと同じように効く。設計は [MCPサーバーの設計書](./features/202612_mcp_server.md)
 - デバッグビルドではAuthエミュレータ(9099)とFirestoreエミュレータ(8081)に接続し、Firestoreの永続化を切る(`lib/main.dart`)。ポートは `firebase/firebase.json` と一致させる
 - 本番のFirestoreはプラットフォームの既定(モバイルではオフライン永続化が有効)で使う。watchの初回値はオフラインキャッシュから届くこともある
 
