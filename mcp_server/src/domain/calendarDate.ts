@@ -63,11 +63,17 @@ function offsetAt(instant: Date, timeZone: string): number {
 
 /**
  * [date] の、[timeZone] での0時の時刻。アプリが記録の日付として保存する時刻と同じ。
- * 夏時間の切り替えでずれが変わる日に備えて、求めた時刻のずれでもう一度合わせる。
+ *
+ * 夏時間の切り替えでずれが変わる日に備えて、0時のずれと、求めた時刻のずれの2通りで合わせ、その日に入る早いほうをとる。
+ * 0時ちょうどに夏時間が始まる地域（0時が無く1時から始まる日）では、切り替わった時刻がその日の最初の時刻になる。
  */
 export function startOfDayIn(date: CalendarDate, timeZone: string): Date {
   const { year, month, day } = partsOf(date);
   const utcMidnight = Date.UTC(year, month - 1, day);
   const first = utcMidnight - offsetAt(new Date(utcMidnight), timeZone);
-  return new Date(utcMidnight - offsetAt(new Date(first), timeZone));
+  const second = utcMidnight - offsetAt(new Date(first), timeZone);
+  const candidates = [first, second]
+    .filter((t) => calendarDateIn(new Date(t), timeZone) === date)
+    .sort((a, b) => a - b);
+  return new Date(candidates[0] ?? first);
 }

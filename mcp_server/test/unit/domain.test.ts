@@ -30,6 +30,18 @@ describe('日付', () => {
     assert.equal(startOfDayIn('2026-03-09', 'America/New_York').toISOString(), '2026-03-09T04:00:00.000Z');
   });
 
+  test('0時ちょうどに夏時間が始まる日は、前日にならずにその日の最初の時刻（1時）になること', () => {
+    // サンティアゴは 2026-09-06 の0時に夏時間が始まる（-4時間 → -3時間。0時台が無い）
+    const start = startOfDayIn('2026-09-06', 'America/Santiago');
+    assert.equal(start.toISOString(), '2026-09-06T04:00:00.000Z');
+    assert.equal(calendarDateIn(start, 'America/Santiago'), '2026-09-06');
+    assert.equal(calendarDateIn(new Date(start.getTime() - 1000), 'America/Santiago'), '2026-09-05');
+    // 0時ちょうどに夏時間が終わる日（0時に前日の23時へ戻る）は、戻った後の0時
+    const end = startOfDayIn('2026-04-05', 'America/Santiago');
+    assert.equal(end.toISOString(), '2026-04-05T04:00:00.000Z');
+    assert.equal(calendarDateIn(new Date(end.getTime() - 1000), 'America/Santiago'), '2026-04-04');
+  });
+
   test('時刻をタイムゾーンでの日付にすると、保存した日付に戻ること', () => {
     const instant = startOfDayIn('2026-12-31', 'Asia/Tokyo');
     assert.equal(calendarDateIn(instant, 'Asia/Tokyo'), '2026-12-31');
