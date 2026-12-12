@@ -19,6 +19,7 @@ This repository contains both the app and its backend:
 
 - Repository root: the Flutter app
 - `firebase/`: the Firebase backend (TypeScript Cloud Functions in `firebase/functions/`, `firebase/firestore.rules`, Hosting content in `firebase/public/`)
+- `mcp_server/`: a remote MCP server (TypeScript, Cloud Run) that lets AI agents such as Claude read and write the household data as the user, under the Firestore Rules. Design: `docs/features/202612_mcp_server.md`; setup, deploy and tests: `mcp_server/README.md`
 
 Notes:
 
@@ -28,6 +29,7 @@ Notes:
 - ADRのコンプライアンスのうちファイルで確かめられるものは `docs/adr/checks/NNN-*.test.mjs` にあり、全PRで `adr-compliance.yml` が走らせる。ローカルでは `node --test "docs/adr/checks/*.test.mjs"`
 - DependabotのPRは `.github/workflows/dependabot-triage.yml` が片付ける(Claudeが判定し、CIが全部成功したものだけをマージする。github-actionsのPRは対象外で手でマージする)。今は入れない更新と、その理由・解除の条件は `docs/dependency_holds.md` に書く(`.github/dependabot.yml` の `ignore` は使わない)。見送りを足すのは人だけ。毎週月曜の朝に `.github/workflows/dependabot-weekly-summary.yml` が、前の週にマージされた更新・マージされなかった更新・自動マージのワークフローの失敗をIssue(ラベル `dependabot-weekly-summary`、リポジトリの所有者にアサイン)にまとめる(報告することが無い週は作らない)。ワークフローの決まった処理の検査は `node --test ".github/scripts/*.test.mjs"`
 - Backend tests run online against the dev project: `npm --prefix firebase/functions test`
+- MCPサーバー(`mcp_server/`)は、アプリの書き込みの形(DTOの書き込みJSON)・原子性・値型の検証を移植している。それらやFirestore Rulesを変えたら `mcp_server/src/data/codec.ts`・`src/domain/validation.ts` も合わせて変える。検査は `npm --prefix mcp_server test`(単体)と、エミュレータでの結合テスト(`mcp_server/README.md`)。PRでは `mcp-server.yml` が走らせる。デプロイは手で行う(`gcloud run deploy`)
 - Emulator ports are defined in `firebase/firebase.json` (Firestore: 8081, Auth: 9099) and must stay in sync with `lib/main.dart`
 
 ## Development Commands

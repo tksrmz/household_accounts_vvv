@@ -64,6 +64,7 @@ test("単体のPRはタイトルから、グループのPRは本文から更新�
 test("ブランチ名の接頭辞でエコシステムが決まり、github-actionsは対象外であること", () => {
   assert.equal(ecosystemOf("dependabot/npm_and_yarn/firebase/functions/typescript-7.0.2").requiredWorkflows[0], "Functions CI");
   assert.equal(ecosystemOf("dependabot/pub/pub-minor-and-patch-9a9f70a314").requiredWorkflows[0], "PR CI");
+  assert.equal(ecosystemOf("dependabot/npm_and_yarn/mcp_server/zod-4.7.0").requiredWorkflows[0], "MCP Server");
   assert.equal(ecosystemOf("dependabot/github_actions/actions/checkout-8"), null);
 });
 

@@ -72,3 +72,23 @@ updates:
         applies-to: "security-updates"
         patterns:
           - "*"
+
+  # AIエージェントから使うMCPサーバー（mcp_server/）の npm パッケージのバージョン追従
+  - package-ecosystem: "npm"
+    directory: "/mcp_server"
+    schedule:
+      interval: "weekly"
+      day: "tuesday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 5
+    groups:
+      mcp-server-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "minor"
+          - "patch"
+      mcp-server-security-updates:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
