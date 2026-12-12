@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 見出しと、1種別ぶんのカテゴリの一覧(または読み込み中・エラー・0件の表示)。
 ///

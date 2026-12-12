@@ -258,6 +258,7 @@ For detailed database schema and constraints, see @docs/firestore_schema.md and 
 
 - **provider**: Dependency injection (Repositories and shared state)
 - **go_router**: Routing (auth redirect, `StatefulShellRoute` tabs)
+- **material_ui**: Material widgets (`package:material_ui/material_ui.dart`; split out of the SDK in Flutter 3.47, `package:flutter/material.dart` is deprecated)
 - **firebase_core/cloud_firestore/firebase_auth**: Backend services
 - **firebase_ui_auth**: Sign-in screen (imported only in `lib/ui/auth/`)
 - **freezed_annotation**: Immutable domain models (with `freezed`)
