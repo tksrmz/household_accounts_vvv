@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [targetName](資産名・カテゴリ名など)を削除してよいかを確かめるダイアログを開く。
 ///

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'daily_records_view_model.dart';
 import 'widgets/daily_record_list.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:household_accounts/data/repositories/category/category_repository.dart';
 import 'package:household_accounts/data/repositories/record/record_repository.dart';
