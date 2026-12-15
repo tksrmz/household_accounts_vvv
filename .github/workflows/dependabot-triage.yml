@@ -37,7 +37,7 @@ name: Dependabot Triage
 
 on:
   workflow_run:
-    workflows: ["PR CI", "Functions CI"]
+    workflows: ["PR CI", "Functions CI", "MCP Server"]
     types: [completed]
   schedule:
     # 毎日10:17 JST。workflow_runを取りこぼしたPRと、上流の対応で解除できるようになった見送りを拾う

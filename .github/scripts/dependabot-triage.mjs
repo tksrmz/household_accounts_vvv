@@ -21,7 +21,7 @@ export const markerFor = (headSha) => `<!-- dependabot-triage head=${headSha} --
 
 // ブランチ名の接頭辞から、エコシステムとそのPRで必ず走るCIのワークフロー名を決める。
 // CIが始まる前(チェックがまだ1つも無い)に「全部成功」と見なさないために、走るはずの
-// ワークフローを名前で求める。pr-ci.yml・functions-ci.ymlのpathsを変えたらここも見直す。
+// ワークフローを名前で求める。pr-ci.yml・functions-ci.yml・mcp-server.ymlのpathsを変えたらここも見直す。
 //
 // github_actionsはGITHUB_TOKENでマージできない(ワークフローのファイルを変えるPRは
 // workflows権限が要り、GITHUB_TOKENには付けられない)ので、判定の対象にしない。
@@ -40,6 +40,14 @@ const ecosystems = [
         matches: (path) => path.startsWith("firebase/functions/") || path === "firebase/firebase.json",
       },
     ],
+  },
+  {
+    // MCPサーバーはCloud Runへ手でデプロイする(mcp_server/README.md)ので、マージした後に起動するものは無い
+    prefix: "dependabot/npm_and_yarn/mcp_server/",
+    ecosystem: "npm (mcp_server)",
+    lockfile: "mcp_server/package-lock.json",
+    requiredWorkflows: ["MCP Server"],
+    dispatch: [],
   },
   {
     prefix: "dependabot/pub/",
